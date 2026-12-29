@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Importance of Operating Systems </title>
+  <style>
+    :root {
+      --navy: #18324b;
+      --blue: #286b8e;
+      --pale: #eef5f8;
+      --ink: #263746;
+      --muted: #627482;
+      --white: #ffffff;
+      --line: #d8e3e9;
+      --accent: #e3a45d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f8fa;
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    header {
+      background: linear-gradient(135deg, #18324b, #286b8e);
+      color: white;
+      padding: 48px 7% 38px;
+    }
+
+    .eyebrow {
+      color: #d9e9f1;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: .78rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      max-width: 720px;
+      color: #e5f0f5;
+    }
+
+    .student-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 28px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, .25);
+      font-size: .95rem;
+    }
+
+    .student-info strong {
+      color: #fff;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 7%;
+      background: white;
+      box-shadow: 0 3px 12px rgba(24, 50, 75, .08);
+    }
+
+    nav a {
+      flex: 0 0 auto;
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: bold;
+      font-size: .92rem;
+      padding: 9px 14px;
+      border-radius: 8px;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      background: var(--pale);
+      color: var(--blue);
+    }
+
+    main {
+      width: min(1050px, 86%);
+      margin: 34px auto 60px;
+    }
+
+    section {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: clamp(20px, 4vw, 34px);
+      margin-bottom: 22px;
+      box-shadow: 0 5px 18px rgba(24, 50, 75, .04);
+      scroll-margin-top: 82px;
+    }
+
+    h2 {
+      color: var(--navy);
+      font-size: 1.55rem;
+      margin-bottom: 14px;
+    }
+
+    h3 {
+      color: var(--blue);
+      margin: 18px 0 6px;
+      font-size: 1.08rem;
+    }
+
+    p {
+      margin: 9px 0;
+    }
+
+    .abstract {
+      font-size: 1.04rem;
+      color: #405565;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--pale);
+      color: var(--blue);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: .82rem;
+      font-weight: bold;
+      margin: 5px 5px 0 0;
+    }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .resource {
+      display: block;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      text-decoration: none;
+      color: var(--ink);
+      background: #fbfdfe;
+    }
+
+    .resource:hover {
+      border-color: var(--blue);
+      transform: translateY(-2px);
+    }
+
+    .resource strong {
+      display: block;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .resource span {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    ul,
+    ol {
+      padding-left: 23px;
+      margin: 8px 0;
+    }
+
+    li {
+      margin: 6px 0;
+    }
+
+    .note {
+      border-left: 4px solid var(--accent);
+      background: #fff8ef;
+      padding: 12px 15px;
+      border-radius: 5px;
+      color: #5c4b37;
+      margin-top: 16px;
+    }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 13px 16px;
+      margin: 10px 0;
+      background: #fbfdfe;
+    }
+
+    summary {
+      cursor: pointer;
+      color: var(--navy);
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .logo-intro {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .logo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .os-logo-card {
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 18px 12px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: linear-gradient(160deg, #fff, #f4f8fb);
+      text-align: center;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .os-logo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 9px 20px rgba(24, 50, 75, .10);
+    }
+
+    .os-logo-card strong {
+      color: var(--navy);
+    }
+
+    .os-logo-card small {
+      color: var(--muted);
+    }
+
+    .brand-mark {
+      width: 66px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+    }
+
+    .windows-mark {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 4px;
+      transform: perspective(100px) rotateY(-8deg);
+    }
+
+    .windows-mark i {
+      display: block;
+      background: #1687d1;
+    }
+
+    .windows-mark i:nth-child(2) {
+      background: #27a9e0;
+    }
+
+    .windows-mark i:nth-child(3) {
+      background: #f3b33d;
+    }
+
+    .windows-mark i:nth-child(4) {
+      background: #70b94b;
+    }
+
+    .apple-mark {
+      width: 58px;
+      height: 58px;
+    }
+
+    .apple-mark path {
+      fill: #20252b;
+    }
+
+    .linux-mark {
+      font-size: 52px;
+      line-height: 1;
+    }
+
+    .android-mark {
+      width: 58px;
+      height: 58px;
+      position: relative;
+    }
+
+    .android-head {
+      position: absolute;
+      width: 48px;
+      height: 25px;
+      left: 5px;
+      top: 8px;
+      background: #3ddc84;
+      border-radius: 25px 25px 5px 5px;
+    }
+
+    .android-head:before,
+    .android-head:after {
+      content: "";
+      position: absolute;
+      top: -8px;
+      width: 2px;
+      height: 12px;
+      background: #3ddc84;
+      transform-origin: bottom;
+    }
+
+    .android-head:before {
+      left: 10px;
+      transform: rotate(-28deg);
+    }
+
+    .android-head:after {
+      right: 10px;
+      transform: rotate(28deg);
+    }
+
+    .android-eye {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      top: 10px;
+      border-radius: 50%;
+      background: white;
+    }
+
+    .android-eye.left {
+      left: 13px;
+    }
+
+    .android-eye.right {
+      right: 13px;
+    }
+
+    .android-body {
+      position: absolute;
+      width: 48px;
+      height: 23px;
+      left: 5px;
+      top: 35px;
+      background: #3ddc84;
+      border-radius: 3px 3px 8px 8px;
+    }
+
+    .android-body:before,
+    .android-body:after {
+      content: "";
+      position: absolute;
+      top: 1px;
+      width: 7px;
+      height: 22px;
+      background: #3ddc84;
+      border-radius: 5px;
+    }
+
+    .android-body:before {
+      left: -9px;
+    }
+
+    .android-body:after {
+      right: -9px;
+    }
+
+    .ios-mark {
+      font-size: 48px;
+      line-height: 1;
+      color: #20252b;
+      font-family: Arial, sans-serif;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 35px 7% 28px;
+      }
+
+      main {
+        width: 92%;
+        margin-top: 20px;
+      }
+
+      nav {
+        padding-left: 4%;
+        padding-right: 4%;
+      }
+
+      .student-info {
+        display: grid;
+        gap: 5px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header id="top">
+    <p class="eyebrow">Information Technology Project</p>
+    <h1>Operating Systems</h1>
+    <p class="subtitle">Understanding the software that manages computer hardware, runs applications, and makes devices
+      easier to use.</p>
+    <div class="student-info">
+      <span><strong>Name:</strong> 石香敏</span>
+      <span><strong>ID:</strong> S25101327</span>
+      <span><strong>Email:</strong> s25101327@stu.edu.tw</span>
+    </div>
+  </header>
+
+  <nav aria-label="Main navigation">
+    <a href="#abstract">Abstract</a>
+    <a href="#os-logos">OS Logos</a>
+    <a href="#paper">Full Paper</a>
+    <a href="#slides">Slides</a>
+    <a href="#video">Video</a>
+    <a href="#web-links">Web Links</a>
+    <a href="#questions">Questions</a>
+  </nav>
+
+  <main>
+    <section id="abstract">
+      <h2>Abstract</h2>
+      <p class="abstract">
+        An operating system (OS) is essential system software that manages a computer's hardware and software resources.
+        It provides a way for users to interact with a device and allows applications to run. This project introduces
+        the main responsibilities of an operating system, including process management, memory management, file
+        management, and device management. It also describes common types of operating systems and gives examples such
+        as Windows, macOS, Linux, Android, and iOS. Understanding operating systems helps explain how computers and
+        mobile devices work.
+      </p>
+      <div>
+        <span class="tag">System Software</span>
+        <span class="tag">Computer Hardware</span>
+        <span class="tag">Memory Management</span>
+        <span class="tag">File Management</span>
+      </div>
+    </section>
+
+
+    <section id="os-logos">
+      <h2>Operating System Logos</h2>
+      <p class="logo-intro">Here are some familiar operating systems and the visual marks associated with them. Select a
+        logo card to learn where each system is commonly used.</p>
+      <div class="logo-grid">
+        <article class="os-logo-card">
+          <div class="brand-mark" aria-label="Four colored Windows panes" role="img">
+            <div class="windows-mark"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <strong>Microsoft Windows</strong>
+          <small>Desktop and laptop computers</small>
+        </article>
+        <article class="os-logo-card">
+          <svg class="apple-mark" viewBox="0 0 64 64" role="img" aria-label="Apple logo">
+            <path
+              d="M43.8 33.4c.1 9.2 8.1 12.3 8.2 12.4-.1.2-1.3 4.4-4.3 8.7-2.6 3.7-5.3 7.4-9.5 7.5-4.1.1-5.4-2.4-10.1-2.4-4.7 0-6.1 2.3-10 2.5-4 .2-7.1-4-9.7-7.7C3.1 43 1.1 29 6.5 20.8c2.7-4.1 7.5-6.7 12.7-6.8 4-.1 7.8 2.7 10.2 2.7 2.4 0 6.9-3.3 11.7-2.8 2 .1 7.6.8 11.2 6.1-.3.2-6.7 3.9-6.5 11.4ZM37.2 9.6C39.3 7 40.7 3.4 40.3 0c-3.1.1-6.8 2.1-9 4.7-2 2.3-3.8 6-3.3 9.5 3.4.3 7-1.7 9.2-4.6Z" />
+          </svg>
+          <strong>Apple macOS</strong>
+          <small>Mac desktop and laptop computers</small>
+        </article>
+        <article class="os-logo-card">
+          <div class="brand-mark linux-mark" role="img" aria-label="Penguin symbol for Linux">🐧</div>
+          <strong>Linux</strong>
+          <small>Computers, servers, and devices</small>
+        </article>
+        <article class="os-logo-card">
+          <div class="brand-mark android-mark" role="img" aria-label="Green Android robot symbol">
+            <div class="android-head"><i class="android-eye left"></i><i class="android-eye right"></i></div>
+            <div class="android-body"></div>
+          </div>
+          <strong>Android</strong>
+          <small>Smartphones and tablets</small>
+        </article>
+        <article class="os-logo-card">
+          <div class="brand-mark ios-mark" role="img" aria-label="Apple symbol representing iOS">●</div>
+          <strong>Apple iOS</strong>
+          <small>iPhone devices</small>
+        </article>
+      </div>
+      <div class="note">The logo marks are included as visual identifiers for this school project. Windows, Apple,
+        Linux, and Android names and marks belong to their respective owners.</div>
+    </section>
+
+    <section id="paper">
+      <h2>Full Paper</h2>
+      <h3>1. Introduction</h3>
+      <p>An operating system is the main software that controls and coordinates the activities of a computer or mobile
+        device. It acts as a bridge between the user, application programs, and the hardware. Without an operating
+        system, most users would have difficulty operating a computer and running programs.</p>
+
+      <h3>2. Main Functions of an Operating System</h3>
+      <ul>
+        <li><strong>Process management:</strong> Organizes and controls programs while they are running, and shares CPU
+          time between tasks.</li>
+        <li><strong>Memory management:</strong> Keeps track of the computer's main memory (RAM) and assigns memory to
+          programs when needed.</li>
+        <li><strong>File management:</strong> Organizes files and folders, and controls how data is stored, named, and
+          accessed.</li>
+        <li><strong>Device management:</strong> Coordinates hardware devices such as keyboards, printers, storage
+          drives, and displays.</li>
+        <li><strong>User interface:</strong> Provides a way for people to interact with the device, such as a graphical
+          interface or command line.</li>
+        <li><strong>Security:</strong> Helps protect data and system resources through accounts, permissions, and other
+          security features.</li>
+      </ul>
+
+      <h3>3. Types of Operating Systems</h3>
+      <ul>
+        <li><strong>Desktop operating systems:</strong> Designed for personal computers and workstations.</li>
+        <li><strong>Mobile operating systems:</strong> Designed for smartphones and tablets.</li>
+        <li><strong>Server operating systems:</strong> Designed to provide services and manage resources for other
+          computers.</li>
+        <li><strong>Embedded operating systems:</strong> Used in dedicated devices such as appliances, vehicles, and
+          equipment.</li>
+        <li><strong>Real-time operating systems:</strong> Designed to respond to events within specific time limits.
+        </li>
+      </ul>
+
+      <h3>4. Examples of Operating Systems</h3>
+      <ul>
+        <li><strong>Microsoft Windows:</strong> Commonly used on personal computers.</li>
+        <li><strong>macOS:</strong> Apple's operating system for Mac computers.</li>
+        <li><strong>Linux:</strong> An open-source operating system family used on computers, servers, and embedded
+          devices.</li>
+        <li><strong>Android:</strong> A mobile operating system used by many smartphone and tablet makers.</li>
+        <li><strong>iOS:</strong> Apple's mobile operating system for iPhone.</li>
+      </ul>
+
+      <h3>5. Why Is an Operating System Important?</h3>
+      <p>An operating system makes a device practical to use. It manages resources, helps applications work, organizes
+        information, and provides security features. It also allows users to perform everyday tasks such as browsing the
+        internet, creating documents, saving files, and communicating with others.</p>
+
+      <h3>6. Conclusion</h3>
+      <p>In conclusion, an operating system is a fundamental part of a computer system. It manages hardware and software
+        resources and provides the environment in which applications operate. Different devices use different operating
+        systems depending on their purpose, but all operating systems help make technology more useful and manageable.
+      </p>
+
+
+    </section>
+
+    <section id="slides">
+      <h2>Slides / Presentation</h2>
+      <div class="resource-grid">
+        <a class="resource" href="https://www.slideshare.net/slideshow/operating-system-presentation-60556413/60556413"
+          target="_blank" rel="noopener">
+          <strong>Open Presentation Slides ↗</strong>
+
+        </a>
+      </div>
+    </section>
+
+    <section id="video">
+      <h2>Video</h2>
+      <div class="resource-grid">
+        <a class="resource" href="https://www.youtube.com/results?search_query=operating+system+explained"
+          target="_blank" rel="noopener">
+          <strong>Find an Operating System Video ↗</strong>
+
+        </a>
+      </div>
+    </section>
+
+    <section id="web-links">
+      <h2>Links of the Web</h2>
+      <p>These websites can help you learn more about operating systems:</p>
+      <div class="resource-grid">
+        <a class="resource" href="https://www.ibm.com/think/topics/operating-systems" target="_blank" rel="noopener">
+          <strong>IBM — Operating Systems ↗</strong>
+          <span>An introduction to operating systems and their role.</span>
+        </a>
+        <a class="resource" href="https://www.kernel.org/" target="_blank" rel="noopener">
+          <strong>Linux Kernel Archives ↗</strong>
+          <span>Official resource for the Linux kernel.</span>
+        </a>
+        <a class="resource" href="https://learn.microsoft.com/en-us/windows/" target="_blank" rel="noopener">
+          <strong>Microsoft Learn — Windows ↗</strong>
+          <span>Documentation and learning resources for Windows.</span>
+        </a>
+        <a class="resource" href="https://support.apple.com/guide/mac-help/welcome/mac" target="_blank" rel="noopener">
+          <strong>Apple — Mac User Guide ↗</strong>
+          <span>Guidance for using macOS.</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="questions">
+      <h2>Questions</h2>
+      <p>Click each question to reveal a short answer. You can use these to review before your presentation.</p>
+      <details>
+        <summary>1. What is an operating system?</summary>
+        <p>An operating system is system software that manages a device's hardware and software resources and provides a
+          way for users and applications to interact with the device.</p>
+      </details>
+      <details>
+        <summary>2. What are four main functions of an operating system?</summary>
+        <p>Four main functions are process management, memory management, file management, and device management.</p>
+      </details>
+      <details>
+        <summary>3. What is the purpose of memory management?</summary>
+        <p>Memory management tracks and allocates RAM so programs can use the memory they need.</p>
+      </details>
+      <details>
+        <summary>4. Give three examples of operating systems.</summary>
+        <p>Examples include Windows, macOS, Linux, Android, and iOS.</p>
+      </details>
+      <details>
+        <summary>5. Why does a computer need an operating system?</summary>
+        <p>It manages hardware, supports applications, organizes files, and makes the device easier and safer to use.
+        </p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <p>Operating Systems — Student Project</p>
+    <p><a href="#top">Back to top ↑</a></p>
+  </footer>
+</body>
+
+</html>
